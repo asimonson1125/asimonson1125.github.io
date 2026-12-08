@@ -1,4 +1,34 @@
 {
+  "capstone": {
+    "title": "Stereo Reconstruction and Classification of Particle Tracks in a Cloud Chamber",
+    "summary": "M.S. capstone, complete: a four-camera cloud chamber rig reconstructs particle tracks in 3D within 1–3 mm; a Bayesian classifier separates source alphas from background at 0.84 held-out balanced accuracy.",
+    "tagline": "A home-built diffusion cloud chamber watched by four synchronized cameras, reconstructing ionizing particle tracks in 3D and classifying them from geometry.",
+    "body": "<p>The M.S. capstone is finished. I built a dry-ice diffusion cloud chamber watched by four calibrated, synchronized consumer cameras (two phones, two webcams), reconstructed ionizing particle tracks in 3D, and compared three tiers of classifier on 3D features against single-camera 2D features: textbook thresholds, logistic regression, and a Bayesian latent-type model that carries each track's measurement uncertainty.</p><ul><li><strong>Rig.</strong> Twelve recorded sessions (~8.3 hours, ~600 GB of video) across several chamber designs. All four cameras time to one host clock, with per-stream latencies measured from an LED flash; through-the-glass calibration recovers known geometry to within 1–3 mm.</li><li><strong>Classification.</strong> On 66 hand-traced tracks from a run with a uraninite source added, the Bayesian tier on 3D features separates source alphas from background tracks with a held-out balanced accuracy of 0.84 (AUC 0.88), against 0.67–0.77 from any single camera. Carrying measurement uncertainty also improved calibration (expected calibration error 0.07 to 0.04).</li><li><strong>Why 3D won.</strong> Not by undoing foreshortening, as the proposal expected. The gain comes from pooling evidence across cameras and from the track's dip angle, which no single camera can measure.</li><li><strong>The instrument matters.</strong> The same uraninite source produced tracks 2.4x wider in a second chamber design, so width- and brightness-based classifiers don't transfer between chambers without recalibration. A Poisson CUSUM on track counts flagged a loss of chamber sensitivity within five minutes.</li></ul><p>Source alphas versus background is the supported classification; the muon and beta tiers are exploratory.</p>",
+    "stack": [
+      "Python",
+      "OpenCV",
+      "NumPy / SciPy",
+      "Multi-View Stereo",
+      "Bayesian Inference",
+      "Statistical Process Control"
+    ],
+    "image": "photos/deepdives/capstone-apparatus.png",
+    "imageSize": [
+      1100,
+      820
+    ],
+    "caption": "Cloud chamber apparatus with two detected alpha tracks (Run~3, side camera). Glass cylinder, black felt vapor band, frosted dry-ice-cooled plate.",
+    "links": [
+      [
+        "https://files.asimonson.com/u/capstone_report.pdf",
+        "Final report"
+      ],
+      [
+        "https://files.asimonson.com/u/capstone_slides.pptx",
+        "Slides"
+      ]
+    ]
+  },
   "rushready": {
     "title": "RushReady at Ecolab",
     "summary": "Primary model developer, inception to multimillion-dollar product. +20% speed of service.",
@@ -76,30 +106,5 @@
       360
     ],
     "caption": "Pressure vs. temperature trace, automatically segmented into heat-wait-search, exotherm, and cooling phases."
-  },
-  "capstone": {
-    "title": "Stereo Particle-Track Classification in a Cloud Chamber",
-    "summary": "M.S. capstone, proposal approved: 3D particle-track reconstruction with Bayesian classification.",
-    "tagline": "My M.S. capstone: a three-camera diffusion cloud chamber that reconstructs particle tracks in 3D and classifies them with calibrated uncertainty.",
-    "body": "<p>For a century, cloud chamber tracks have been classified by eye: alphas are short and thick, betas long and wandering, muons long and straight. A single camera makes that worse. A track angled away from the lens is foreshortened, which biases any length-based rule, and the rule returns a hard label with no confidence exactly where it is least reliable.</p><ul><li><strong>Apparatus.</strong> A diffusion cloud chamber imaged by three hardware-synchronized Raspberry Pi cameras, calibrated with Zhang's method in OpenCV and validated by triangulating an object of known length before any particle data is trusted.</li><li><strong>Data.</strong> A spike-in protocol: background-only sessions (cosmic muons, radon-daughter alphas), then sessions with unlicensed alpha and beta sources at fixed positions, which gives weak ground-truth labels without breaking the bank or breaking into the IAEA.</li><li><strong>Models.</strong> Three tiers on the same features: classical length/width thresholds, a supervised ML baseline, and a Bayesian classifier that propagates calibration and triangulation error into a calibrated posterior over particle type. Each tier runs on both single-camera 2D and triangulated 3D features to measure how much 3D reconstruction actually corrects the bias.</li><li><strong>Monitoring.</strong> Shewhart and CUSUM control charts on session-level statistics flag anomalous chamber conditions; the deliberate spike-in shifts double as a validation of the monitor itself.</li></ul><p>The proposal is approved and construction starts this fall. Results will be posted here.</p>",
-    "stack": [
-      "Python",
-      "OpenCV",
-      "Raspberry Pi",
-      "Bayesian Inference",
-      "Statistical Process Control"
-    ],
-    "image": "photos/deepdives/capstone-apparatus.png",
-    "imageSize": [
-      1100,
-      820
-    ],
-    "caption": "Planned apparatus, top-down: three calibrated cameras around the chamber, with a fixed spike-in source port and an optional magnet for later charge discrimination.",
-    "links": [
-      [
-        "/capstone.pdf",
-        "Read the proposal"
-      ]
-    ]
   }
 }

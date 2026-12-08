@@ -81,7 +81,7 @@ To run the Flask app without Docker:
 ## Service Monitoring
 
 The monitoring system in `src/monitor.py` tracks service availability. It:
-- Runs concurrent health checks every hour.
+- Runs concurrent health checks every minute (`CHECK_INTERVAL` in `src/monitor.py`).
 - Calculates uptime for various windows (24h, 7d, 30d).
 - Provides a status UI at `/status` and a JSON API at `/api/status`.
 

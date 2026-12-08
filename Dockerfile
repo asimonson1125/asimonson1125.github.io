@@ -1,5 +1,5 @@
 # Use a slimmer base image to reduce image size and pull times
-FROM python:3.10-slim-bullseye
+FROM python:3.12-slim-bookworm
 LABEL maintainer="Andrew Simonson <asimonson1125@gmail.com>"
 
 # Set environment variables for better Python performance in Docker

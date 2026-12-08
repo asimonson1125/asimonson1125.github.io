@@ -122,6 +122,8 @@ def handle_http_error(e):
 
 @app.errorhandler(Exception)
 def handle_generic_error(e):
+    if not isinstance(e, HTTPerror.HTTPException):
+        app.logger.exception("Unhandled error on %s %s", flask.request.method, flask.request.path)
     return render_error(500, "Internal Server Error")
 
 
@@ -141,7 +143,11 @@ def api_goto(location='home'):
     try:
         page = flask.render_template(pagevars["template"], var=pagevars)
     except Exception:
-        page = render_error(500, "Internal Server Error")
+        # Return the error page with a real 500 status (render_error's
+        # (body, code) tuple) instead of wrapping it in the goto payload,
+        # which would serialize a tuple and fail anyway.
+        app.logger.exception("Failed to render page for /api/goto/%s", location)
+        return render_error(500, "Internal Server Error")
     return [pagevars, page]
 
 
@@ -152,6 +158,7 @@ def make_page_handler(pagename):
         try:
             return flask.render_template('header.html', var=pages[pagename])
         except Exception:
+            app.logger.exception("Failed to render page %r", pagename)
             return render_error(500, "Internal Server Error")
     return handler
 
@@ -167,11 +174,6 @@ for name in pages:
 @app.route("/Resume_Simonson_Andrew.pdf")
 def resume():
     return flask.send_file("./static/Resume_Simonson_Andrew.pdf")
-
-
-@app.route("/capstone.pdf")
-def capstone_proposal():
-    return flask.send_file("./static/papers/capstone-proposal.pdf")
 
 
 # Self-contained interactive write-ups, generated in other repos and copied in.
