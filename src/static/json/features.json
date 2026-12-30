@@ -1,9 +1,9 @@
 {
   "capstone": {
     "title": "Stereo Reconstruction and Classification of Particle Tracks in a Cloud Chamber",
-    "summary": "M.S. capstone, complete: a four-camera cloud chamber rig reconstructs particle tracks in 3D within 1–3 mm; a Bayesian classifier separates source alphas from background at 0.84 held-out balanced accuracy.",
+    "summary": "M.S. capstone: a four-camera cloud chamber rig reconstructs subatomic particle tracks in 3D and classifies source alphas from background and muons at 0.84 held-out balanced accuracy.",
     "tagline": "A home-built diffusion cloud chamber watched by four synchronized cameras, reconstructing ionizing particle tracks in 3D and classifying them from geometry.",
-    "body": "<p>The M.S. capstone is finished. I built a dry-ice diffusion cloud chamber watched by four calibrated, synchronized consumer cameras (two phones, two webcams), reconstructed ionizing particle tracks in 3D, and compared three tiers of classifier on 3D features against single-camera 2D features: textbook thresholds, logistic regression, and a Bayesian latent-type model that carries each track's measurement uncertainty.</p><ul><li><strong>Rig.</strong> Twelve recorded sessions (~8.3 hours, ~600 GB of video) across several chamber designs. All four cameras time to one host clock, with per-stream latencies measured from an LED flash; through-the-glass calibration recovers known geometry to within 1–3 mm.</li><li><strong>Classification.</strong> On 66 hand-traced tracks from a run with a uraninite source added, the Bayesian tier on 3D features separates source alphas from background tracks with a held-out balanced accuracy of 0.84 (AUC 0.88), against 0.67–0.77 from any single camera. Carrying measurement uncertainty also improved calibration (expected calibration error 0.07 to 0.04).</li><li><strong>Why 3D won.</strong> Not by undoing foreshortening, as the proposal expected. The gain comes from pooling evidence across cameras and from the track's dip angle, which no single camera can measure.</li><li><strong>The instrument matters.</strong> The same uraninite source produced tracks 2.4x wider in a second chamber design, so width- and brightness-based classifiers don't transfer between chambers without recalibration. A Poisson CUSUM on track counts flagged a loss of chamber sensitivity within five minutes.</li></ul><p>Source alphas versus background is the supported classification; the muon and beta tiers are exploratory.</p>",
+    "body": "<p>I built a dry-ice diffusion cloud chamber watched by four calibrated, synchronized consumer cameras (two phones, two webcams), reconstructed ionizing particle tracks in 3D, and compared three tiers of classifier on 3D features against single-camera 2D features: textbook thresholds, logistic regression, and a Bayesian latent-type model that carries each track's measurement uncertainty.</p><ul><li><strong>Rig.</strong> Twelve recorded sessions (~8.3 hours, ~600 GB of video) across several chamber designs. All four cameras time to one host clock, with per-stream latencies measured from an LED flash; through-the-glass calibration recovers known geometry to within 1–3 mm.</li><li><strong>Classification.</strong> On 66 hand-traced tracks from a run with a uraninite source added, the Bayesian tier on 3D features separates source alphas from background tracks with a held-out balanced accuracy of 0.84 (AUC 0.88), against 0.67–0.77 from any single camera. Carrying measurement uncertainty also improved calibration (expected calibration error 0.07 to 0.04).</li><li><strong>Why 3D won.</strong> Not by undoing foreshortening, as the proposal expected. The gain comes from pooling evidence across cameras and from the track's dip angle, which no single camera can measure.</li><li><strong>The instrument matters.</strong> The same uraninite source produced tracks 2.4x wider in a second chamber design, so width- and brightness-based classifiers don't transfer between chambers without recalibration. A Poisson CUSUM on track counts flagged a loss of chamber sensitivity within five minutes.</li></ul><p>Source alphas versus background is the supported classification; the muon and beta tiers are exploratory.</p>",
     "stack": [
       "Python",
       "OpenCV",
@@ -33,7 +33,7 @@
     "title": "RushReady at Ecolab",
     "summary": "Primary model developer, inception to multimillion-dollar product. +20% speed of service.",
     "tagline": "Primary model developer of a quick-service restaurant analytics product, from first prototype through multimillion-dollar commercialization.",
-    "body": "<p>RushReady is an operations analytics product for quick-service restaurant brands. I have been its primary model developer since inception, and I own both halves of the problem: the platform that gets the data there and the models that make sense of it.</p><ul><li><strong>Platform.</strong> A near-real-time data platform built on Delta Live Tables, with an automated MLOps lifecycle spanning multiple QSR brands.</li><li><strong>Models.</strong> Explainable anomaly detection with XGBoost and SHAP attribution, so every flag arrives with the features that caused it, plus brand-configurable recommendations built on top of them.</li><li><strong>Result.</strong> A 20% increase in speed of service, and a product that went from prototype to a multimillion-dollar commercial offering.</li></ul><p>I also represented Ecolab as liaison in Microsoft's 100-member AI accelerator program. Product details are proprietary; I'm happy to talk through the approach.</p>",
+    "body": "<p>RushReady is an operations analytics product for quick-service restaurant brands. I was the primary model developer between the project's inception in 2024 through commercialization in 2026.   I built the pipelines for data retrieval and ETL/ELT processing and the explanatory models.</p><ul><li><strong>Platform.</strong> A near-real-time Databricks platform built on Delta Live Tables with automated MLOps, serving hundreds of sites across several QSR brands.</li><li><strong>Models.</strong> Explainable anomaly detection with XGBoost and SHAP attribution, so every flag arrives with the features that caused it, plus brand-configurable recommendations.</li><li><strong>Result.</strong> Speed of service up 20% over pre-adoption levels and a product that went from prototype to a multimillion-dollar commercial offering.</li></ul><p>I'm now adapting analytical monitors for nuclear power condensers, heat exchangers, and industrial Water Quality IQ applications.</p><p>I also represented Ecolab as liaison in Microsoft's 100-member AI accelerator program. Product details are proprietary; I'm happy to talk through the approach.</p>",
     "stack": [
       "Azure Databricks",
       "Delta Live Tables",
@@ -45,10 +45,10 @@
     ]
   },
   "homelab": {
-    "title": "AI Homelab and Self-Hosted Web Tooling",
-    "summary": "Mixture-of-Experts inference beyond rated VRAM, plus fine-tuning, on hardware I run myself.",
-    "tagline": "A self-hosted cluster serving Mixture-of-Experts models beyond their rated VRAM, alongside the web services it hosts.",
-    "body": "<p>I pool GPUs from different vendors and generations into a single inference backend of roughly 20 GB over Vulkan. FreeToken, a bleeding-edge MoE inference server, fronts the cluster and handles the elastic part: only the experts a token actually routes to need to be resident, so models with far more total parameters than the cluster's VRAM can still be served. My own scripts handle KV caching and system-prompt compaction, which is what makes the setup usable as a backend for coding agents.</p><p>The screenshot is a single node: a 35B-parameter hybrid MoE/Mamba model at NVFP4, running in 12 GB of VRAM with an 89K-token KV cache, the MoE expert cache and the SSM state slots all sized live against the memory budget.</p><p>The same rig trains as well as it serves: I've fine-tuned Qwen small language models with PEFT/TRL and trained diffusion image models. It also hosts my personal web assets, including this site and the services on the <a href=\"/status\">status page</a>. I voluntarily maintain production-grade systems at every level of the stack so I'll survive the Big Tech apocalypse.</p>",
+    "title": "LLM Agents and Local Inference Homelab",
+    "summary": "Local LLM agents, Mixture-of-Experts inference beyond rated VRAM, and fine-tuning, on hardware I run myself.",
+    "tagline": "A self-hosted cluster serving Mixture-of-Experts models beyond their rated VRAM, the LLM agents that run on them, and the web services alongside.",
+    "body": "<p>I pool GPUs from different vendors and generations into a single inference backend over Vulkan.  My own scripts handle KV caching and system-prompt compaction, which is what makes the setup usable as a backend for coding agents.</p><p>The screenshot is a single node: a 35B-parameter hybrid MoE/Mamba model at NVFP4 (quantized on-device), running in 12 GB of VRAM with an 89K-token KV cache.</p><ul><li><strong>Agent.</strong> I built a local LLM agent that plans multi-step workflows from plain-language requests and repairs them automatically when a step fails.</li><li><strong>Prefix caching.</strong> Diffing a local agent's API requests traced its slowness to prefix-cache misses. A proxy that fixes them cut a 6-request task from 78 seconds to 32.</li><li><strong>Quantization.</strong> I wrote a block-FP8 quantizer to run an otherwise unsupported 35B Mixture-of-Experts model on a 12 GB GPU.</li></ul><p>I've also LoRA-tuned Qwen3-1.7B with PEFT/TRL and trained diffusion image models. Separately, my homelab hosts my web assets, including this site and the services on the <a href=\"/status\">status page</a>. I voluntarily maintain production-grade systems at every level of the stack so I'll survive the Big Tech apocalypse.</p>",
     "stack": [
       "FreeToken",
       "Vulkan",
@@ -65,46 +65,22 @@
     ],
     "caption": "FreeToken cache configuration for Qwen3.6-35B-A3B on one RTX 5070 node."
   },
-  "codesmells": {
-    "title": "Human vs AI Code Smell Study",
-    "summary": "85K+ code definitions: AI code carries 3–4x more structural debt.",
-    "tagline": "AI-generated code carries 3–4x more structural debt than human code, and reviewers don't see it.",
-    "body": "<p>I compared the maintainability of human-written code against code from five AI coding agents (Claude Code, Copilot, Cursor, Devin, and OpenAI Codex) across more than 85,000 code definitions, scoring each with mature code-smell detection algorithms and comparing the populations with non-parametric statistics.</p><p>The finding: AI code carries 3–4x more structural debt, and it is the kind of debt reviewers don't see. The paper recommends automated quality gates on AI-generated pull requests rather than relying on human review alone.</p>",
-    "stack": [
-      "Python",
-      "Static Analysis",
-      "Non-parametric Statistics"
-    ],
-    "image": "photos/projects/aiCodeGroups.png",
-    "imageSize": [
-      1044,
-      691
-    ],
-    "caption": "Code-smell feature space (PCA) with KDE contours per author: human vs. five coding agents.",
-    "links": [
-      [
-        "https://files.asimonson.com/u/AIcodeSmells.pdf",
-        "Read the paper"
-      ]
-    ]
-  },
-  "calorimetry": {
-    "title": "Reactive Chemistry Analysis at Dow",
-    "summary": "Replaced 4 legacy tools; became the interdepartmental standard, saving ~0.65 FTE a year.",
-    "tagline": "A reactive-chemistry analysis app that replaced four legacy VBA tools and became Dow's interdepartmental data standard.",
-    "body": "<p>During a co-op with Dow Chemical's Global Reactive Chemicals team, I independently built a Flask application that automates calorimetry analysis. It encodes adiabatic correction and exotherm-detection logic across 9 test types, and alerts on unusual or dangerous results from a wide range of testing environments and equipment.</p><p>The core design decision was an object-model abstraction that decouples each test type's parser from report generation. Adding a new instrument means writing a parser, not a new tool, which is how one app replaced 4 legacy VBA tools. It became the interdepartmental data standard, saving more than 1,020 hours (about 0.65 FTE) a year.</p>",
+  "physcom": {
+    "title": "PhysCom: Physics-Constrained Design Search",
+    "summary": "Builds every design its parts allow and scores them from physics",
+    "tagline": "An attribute combinatorics engine that assembles designs from real components, constrained by their physical properties.",
+    "body": "<p>PhysCom takes the Cartesian product of real, proven physical entities (platforms, power sources, energy storage) and scores functional combinations through first principles and physics estimators. In an urban commuting experiment, it converges on the real-world standard, ranking a gasoline road vehicle first of 2,970 combinations.  Sound familiar?</p><ul><li><strong>Constraints.</strong> Each component declares only what it requires, provides, and excludes, plus limits on shared quantities like mass. Nobody writes a rule against the nuclear bicycle; the reactor is simply heavier than a bicycle can be.</li><li><strong>Physics.</strong> A deterministic estimator optimizes how each surviving combination splits its mass between platform, actuator, and storage, then derives speed, range, power density, cost, and cargo from first principles.</li><li><strong>Scoring.</strong> Metrics are log-normalized and combined with a domain-weighted geometric mean, so one near-zero metric sinks the whole concept. Batched LLM plausibility review and a final human pass are there for the shortlist.</li></ul>",
     "stack": [
       "Python",
       "Flask",
-      "Azure",
-      "Posit Connect",
+      "SQLite",
       "Docker"
     ],
-    "image": "photos/projects/calorimeterAnalysis.png",
-    "imageSize": [
-      658,
-      360
-    ],
-    "caption": "Pressure vs. temperature trace, automatically segmented into heat-wait-search, exotherm, and cooling phases."
+    "links": [
+      [
+        "https://git.asimonson.com/andrew/physicalCombinatorics",
+        "git repo"
+      ]
+    ]
   }
 }

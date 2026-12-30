@@ -176,6 +176,12 @@ def resume():
     return flask.send_file("./static/Resume_Simonson_Andrew.pdf")
 
 
+# Short link printed on the résumé.
+@app.route("/certs")
+def certs():
+    return flask.redirect("/about#certs-heading")
+
+
 # Self-contained interactive write-ups, generated in other repos and copied in.
 # Served as-is: minifying their inline worker code is not worth the risk.
 @app.route("/gold")

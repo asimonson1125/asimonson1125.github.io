@@ -2,7 +2,7 @@
     "home": {
         "template": "home.html",
         "title": "Andrew Simonson - Data Scientist & Researcher",
-        "description": "Andrew Simonson - Data Scientist at Ecolab and M.S. student at RIT. Production ML, research papers, and a self-hosted AI homelab.",
+        "description": "Andrew Simonson - Data Scientist and Data Engineer at Ecolab. Production ML, applied statistics, research papers, and a self-hosted AI homelab.",
         "canonical": "/"
     },
     "status": {
@@ -32,7 +32,7 @@
     "about": {
         "template": "about.html",
         "title": "About & Certifications - Andrew Simonson",
-        "description": "Bio, education, skills, and certifications for Andrew Simonson - Data Scientist at Ecolab.",
+        "description": "Bio, education, skills, and certifications for Andrew Simonson - Data Scientist and Data Engineer at Ecolab.",
         "canonical": "/about"
     }
 }

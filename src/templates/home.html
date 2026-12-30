@@ -1,10 +1,11 @@
 {% block content %}
 <section class="hero" aria-labelledby="homeName">
   <div class="hero-inner">
+    <div class="hero-text">
     <h1 id="homeName" class="display">Andrew Simonson</h1>
     <p class="lede">
-      Data scientist at Ecolab and a graduate student at RIT.
-      I build end-to-end decision machines: from data pipelines that process scale, to epistemic models which understand, to user interfaces that convey.
+      Data Scientist at Ecolab<br/>
+      I build decision machines end-to-end: from data pipelines that scale, to epistemic models which contextualize, to user interfaces that keep relevance.
     </p>
     <p class="hero-links">
       <a href="/projects" onclick="goto('projects'); return false;">Work</a>
@@ -13,6 +14,11 @@
       <a href="https://github.com/asimonson1125" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/simonsonandrew/" rel="noopener noreferrer">LinkedIn</a>
     </p>
+    </div>
+    <div class="hero-photo">
+      <img src="{{ url_for('static', filename='photos/IMG_1012_cropped.avif') }}" alt="Andrew Simonson with a Bernese mountain dog" width="800" height="800" fetchpriority="high" />
+      <img class="hero-photo-alt" src="{{ url_for('static', filename='photos/smoovOff.jpg') }}" alt="" aria-hidden="true" width="968" height="906" />
+    </div>
   </div>
 </section>
 
@@ -27,27 +33,15 @@
       <div class="now-item">
         <dt>At work</dt>
         <dd>
-          Primary model developer on RushReady at Ecolab: explainable anomaly
-          detection, plus brand-configurable recommendations
-          for quick-service restaurants, all running on a near-real-time Delta
-          Live Tables platform.
-        </dd>
-      </div>
-      <div class="now-item">
-        <dt>At school</dt>
-        <dd>
-          M.S. in Data Science at Rochester Institute of Technology, focused on
-          probability theory, statistical learning, and Bayesian methods.
-          <a href="/projects#feature-capstone" onclick="goto('projects', {hash: 'feature-capstone'}); return false;">Capstone complete</a>:
-          3D particle-track reconstruction in a diffusion cloud chamber.
+          Adapting analytical monitors for power plant condensers, heat exchangers,
+          and industrial water quality for predictive maintenance and explanatory incident tracking.
         </dd>
       </div>
       <div class="now-item">
         <dt>At home</dt>
         <dd>
-          Running a <a href="/projects#feature-homelab" onclick="goto('projects', {hash: 'feature-homelab'}); return false;">two-GPU homelab</a>
-          that serves Mixture-of-Experts models to coding agents over local
-          endpoints, and using the same rig to fine-tune small models.
+          Running a <a href="/projects#feature-homelab" onclick="goto('projects', {hash: 'feature-homelab'}); return false;">homelab</a>
+          that serves self-quantized MoE models to coding agents, building local LLM agents on top of it, and using the same rig to fine-tune small models.
         </dd>
       </div>
       <div class="now-item">
@@ -117,13 +111,11 @@
       <div class="colophon-text">
         <p>
           I wasn't really expecting anyone to read this far.
-          If you're looking for shared resources you've taken a wrong turn.
+          If you're looking for shared media you've taken a wrong turn.
         </p>  
         <p>
           This site is a living experiment: self-hosted, framework-free, and
-          built to last. If you'd like to talk about data science,
-          distributed systems, or the strange intersection of theory and
-          practice, <a href="mailto:asimonson1125@gmail.com">drop a line</a>.
+          built to last. If you'd like to file a toll-free complaint, <a href="mailto:asimonson1125@gmail.com">email me</a>.
         </p>
         <p class="blinkies" aria-label="Retro web badges">
           <img alt="Pepsi Addict" src="{{ url_for('static', filename='photos/blinkies/pepsiaddict.gif') }}" loading="lazy" width="150" height="20" />

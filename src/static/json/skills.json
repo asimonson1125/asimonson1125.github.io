@@ -1,40 +1,38 @@
 {
     "Statistics and ML": {
-        "Explainable Anomaly Detection": {},
-        "XGBoost / SHAP": {},
+        "Explainable Anomaly Detection (XGBoost / SHAP)": {},
         "Bayesian Methods": {},
         "Regression and Non-parametric Testing": {},
-        "PyTorch": {},
-        "TensorFlow": {},
+        "Statistical Process Control": {},
+        "PyTorch / TensorFlow": {},
         "Scikit-Learn": {},
-        "PySpark ML": {}
+        "OpenCV": {}
     },
     "LLMs and Generative AI": {
+        "Agents and Retrieval": {},
         "MoE Inference and KV-cache Tuning": {},
-        "Fine-tuning (PEFT / TRL)": {},
-        "Retrieval Agents": {},
+        "Fine-tuning (LoRA / PEFT / TRL)": {},
         "Diffusion Models (ComfyUI)": {}
     },
     "Data Engineering": {
+        "Databricks (Delta Live Tables / Unity Catalog)": {},
         "Apache Spark / PySpark": {},
-        "Delta Live Tables": {},
-        "Databricks": {},
         "Azure Data Factory": {},
-        "SQL": {},
+        "PostgreSQL": {},
         "Pandas / Polars / NumPy": {},
         "Web Scraping (Selenium / BS4)": {}
     },
     "Platform and MLOps": {
-        "MLOps Lifecycle Automation": {},
-        "Docker": {},
-        "Kubernetes / OpenShift": {},
+        "MLOps (MLflow / CI/CD)": {},
+        "Docker / Kubernetes / OpenShift": {},
         "Microsoft Azure": {},
         "Cloudflare": {},
-        "Bash": {}
+        "Linux / Bash": {}
     },
-    "Geospatial": {
+    "Apps and Dashboards": {
+        "Flask / REST APIs": {},
         "ArcGIS": {},
-        "Choropleth and Dashboard Design": {}
+        "Tableau": {}
     },
     "Languages": {
         "Python": {},
@@ -42,13 +40,7 @@
         "R": {},
         "MATLAB": {},
         "JavaScript": {},
-        "Rust": {},
         "C#": {}
-    },
-    "Web": {
-        "Flask": {},
-        "REST APIs": {},
-        "Posit Connect": {}
     },
     "Offline Skills": {
         "Circuitry": {},

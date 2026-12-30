@@ -425,6 +425,41 @@ button:disabled {
   width: min(100% - 2 * var(--gutter), var(--page-width));
   margin: 0 auto;
   padding: clamp(4rem, 12vh, 7rem) 0 clamp(3rem, 8vh, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(14rem, 28vw, 20rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.hero-photo {
+  position: relative;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink-3);
+  border-radius: 1em;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1em;
+}
+
+/* Not quite square: sit it at the bottom and extend its caption bar upward
+   rather than crop the text. */
+.hero-photo .hero-photo-alt {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  object-position: bottom;
+  background: #ebebeb;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-photo:hover .hero-photo-alt {
+  opacity: 1;
 }
 
 .hero .display {
@@ -1419,6 +1454,15 @@ figcaption {
     font-size: 1rem;
   }
 
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-photo {
+    width: min(100%, 18rem);
+    justify-self: center;
+  }
+
   .site-header {
     flex-wrap: wrap;
     height: auto;
@@ -1512,7 +1556,8 @@ figcaption {
     animation: none;
   }
 
-  .skill-children {
+  .skill-children,
+  .hero-photo .hero-photo-alt {
     transition: none;
   }
 }

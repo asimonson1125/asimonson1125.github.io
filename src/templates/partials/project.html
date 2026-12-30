@@ -1,4 +1,4 @@
-{% macro project(title, classes, status, bgi, content, links) %}
+{% macro project(title, classes, status, bgi, content, links, date) %}
 {% set tags = classes.split() %}
 <li class="project" id="project-{{ title | slug }}">
   <div class="project-thumb">
@@ -11,7 +11,7 @@
   <div class="project-body">
     <h3>{{ title }}</h3>
     <p class="project-meta">
-      <span class="status status-{{ status }}">{{ status }}</span>
+      {% if date %}{{ date }} <span class="sep" aria-hidden="true">·</span> {% endif %}<span class="status status-{{ status }}">{{ status }}</span>
       {% if tags %}<span class="sep" aria-hidden="true">·</span> {{ tags | join(', ') }}{% endif %}
     </p>
     <p class="project-desc">{{ content }}</p>

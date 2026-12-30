@@ -3,7 +3,7 @@
   <header class="page-head">
     <h1 class="display">Work</h1>
     <p class="lede">
-      Production data science, research, and the tooling I build for myself. Open a highlight for the full write-up.
+      Production data science, research, and the tooling I build for myself.
     </p>
   </header>
 
@@ -25,7 +25,7 @@
     <ol class="project-list">
       {% from 'partials/project.html' import project %}
       {% for title, item in var.projects.items() %}
-        {{ project(title, item.classes, item.status, item.bgi, item.content, item.links) }}
+        {{ project(title, item.classes, item.status, item.bgi, item.content, item.links, item.date) }}
       {% endfor %}
     </ol>
   </section>

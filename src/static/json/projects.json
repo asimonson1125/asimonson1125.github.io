@@ -1,5 +1,6 @@
 {
   "Why Gold Is Gold": {
+    "date": "2026",
     "status": "complete",
     "classes": "research programming",
     "bgi": "goldAtom.png",
@@ -12,19 +13,29 @@
       ]
     ]
   },
-  "PhysCom - Physical Combinatorics": {
-    "status": "WIP",
-    "classes": "programming",
-    "content": "An innovation discovery engine that takes the Cartesian product of real, proven physical entities (platforms, power sources, energy storage) and pushes every combination through a 5-pass pipeline: constraint resolution over typed requires/provides/excludes dependencies, a deterministic physics estimator that sizes each combination from its own declared attributes, domain-weighted scoring by geometric mean over log-normalized metrics, batched LLM plausibility review of the top candidates, and a final human review pass. It separates the hydrogen bike from the solar-sail train.",
+  "Human vs AI Code Smell Study": {
+    "date": "2026",
+    "status": "complete",
+    "classes": "research programming statistics",
+    "bgi": "aiCodeGroups.png",
+    "content": "Merged AI-generated code carries 3–4x more structural debt than merged human code. Compares human-written code against five AI coding agents (Claude Code, Copilot, Cursor, Devin, and OpenAI Codex) across more than 85,000 code definitions, using code-smell detection and non-parametric statistics. Recommends automated quality gates on AI-generated pull requests.",
     "links": [
       [
-        "github",
-        "https://git.asimonson.com/andrew/physicalCombinatorics",
-        "git repo"
+        "globe",
+        "https://files.asimonson.com/u/AIcodeSmells.pdf",
+        "Paper"
       ]
     ]
   },
+  "Reactive Chemistry Analysis at Dow": {
+    "date": "2023",
+    "status": "complete",
+    "classes": "programming",
+    "bgi": "calorimeterAnalysis.png",
+    "content": "A Flask app I built independently on a co-op with Dow Chemical's Global Reactive Chemicals team. It automates calorimetry analysis, encoding adiabatic correction and exotherm-detection logic across 9 test types. Parsers are decoupled from report generation, which let one app replace 4 legacy VBA tools and become the interdepartmental data standard, saving more than 1,020 hours (about 0.65 FTE) a year."
+  },
   "Generalized Trust Review": {
+    "date": "2026",
     "status": "complete",
     "classes": "research statistics",
     "bgi": "blanketTrust.png",
@@ -38,6 +49,7 @@
     ]
   },
   "Slate": {
+    "date": "2021 - 2023",
     "status": "complete",
     "classes": "programming",
     "bgi": "slate.png",
@@ -56,12 +68,14 @@
     ]
   },
   "Antietam-Conococheague Watershed Monitoring": {
+    "date": "2022",
     "status": "complete",
     "classes": "geospatial",
     "bgi": "watershedTemps.png",
     "content": "ArcGIS choropleth dashboard tracking stream temperatures and biotic indices across Maryland's Antietam and Conococheague sub-watersheds of the Upper Potomac through the summer months, flagging exceedances of healthy stream conditions for state environmental review."
   },
   "Geography of Alternative Energy": {
+    "date": "2022",
     "status": "complete",
     "classes": "geospatial",
     "bgi": "energyGeography.png",
@@ -75,6 +89,7 @@
     ]
   },
   "RIT Hotspots": {
+    "date": "2023 - 2025",
     "status": "incomplete",
     "classes": "geospatial programming",
     "bgi": "hotspotsrit.png",
@@ -88,6 +103,7 @@
     ]
   },
   "Monte Carlo Engine for NationsGame": {
+    "date": "2020",
     "status": "complete",
     "classes": "programming statistics",
     "bgi": "ceoOfYugo.png",
@@ -101,6 +117,7 @@
     ]
   },
   "Portfolio Website": {
+    "date": "2020 - Present",
     "status": "complete",
     "classes": "programming",
     "content": "This site: a self-hosted Flask app with no front-end framework. Pages swap in client-side through a small JSON API, static assets are content-hashed for immutable caching, a background monitor records uptime for my services in PostgreSQL for the status page, and the background is a marching-squares contour field drawn over drifting value noise.",
